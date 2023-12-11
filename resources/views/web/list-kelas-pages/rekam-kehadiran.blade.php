@@ -6,6 +6,7 @@
         class="bottom-5 left-5 active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">Take</button>
     <canvas id="output" class="hidden"></canvas>
     <img id="result">
+
     <script>
         const [camera_view, output, capture, result] = [
             document.getElementById('camera-view'),
@@ -67,26 +68,37 @@
 
             output.toBlob(async (blob) => {
                 const formData = new FormData();
-                formData.append('file', blob, 'captured_image.jpeg');
+                console.log(blob.arrayBuffer());
+                formData.append('file', blob);
 
                 // Set the captured image data as the value of the hidden input
-                formData.append('fileDataUrl', output.toDataURL('image/jpeg'));
-                $.ajax({
+                // formData.append('fileDataUrl', output.toDataURL('image/jpeg'));
+
+                console.log(formData);
+                const text = await $.ajax({
                     type: "POST",
-                    data: imageData,
+                    data: formData,
                     url: predictEndpoint,
+                    async: true,
+                    processData: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    dataType: 'json',
                     success: function(result) {
-                        alert(result)
+                        const message =
+                            `Success!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
+                        alert(message)
                     },
-                    beforeSend: function(request) {
-                        request.setRequestHeader("Access-Control-Allow-Origin", "*");
+                    error: function(result) {
+                        const message =
+                            `Error!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
+                        console.log(result);
+                        alert(message)
                     },
-                    async: true
                 });
+
+                console.log(text);
             });
-
-
-            console.log(imageData)
         });
     </script>
 @endsection

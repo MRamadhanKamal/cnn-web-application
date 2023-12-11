@@ -62,94 +62,10 @@ Route::get('/admin', function(){
     return view('web.dashboards.dashboard-admin', $data);
 })->name('admin-dashboard');
 
-
-// Route::middleware(['auth', 'role:dosen'])->group(function () {
-//     Route::resources([
-
-//     ]);
-// });
-// Route::get('dosen/dosen-kelas/{dosen_kela}/dosen-pertemuan/{dosen_pertemuan}', function () {
-    // $data = ['title_page' => 'Daftar Akun'];
-    // return view('web.list-akun-pages.daftar-akun', $data);
-// })->name('daftar-akun');
-
-// Route::get('/admin/daftar-akun/form-tambah-akun', function () {
-//     return view('web.list-akun-pages.form-tambah-akun');
-// })->name('form-tambah-akun');
-
-// Route::controller(UserController::class)->group(function(){
-//     Route::get('/admin/daftar-akun', 'index')->name('daftar-akun');
-// });
-
-// Route::get('/admin/daftar-akun/form-tambah-akun', function(){
-//     return view('web.admin-pages.form-tambah-akun');
-// })->name('form-tambah-akun');
-
-// Route::get('/admin/daftar-akun/form-edit-akun', function(){
-//     return view('web.list-akun-pages.form-edit-akun');
-// })->name('form-edit-akun');
-
-// Route::get('/admin/daftar-kelas', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.daftar-kelas-admin', $data);
-// })->name('admin.daftar-kelas');
-
-// Route::get('/dosen/daftar-kelas', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.daftar-kelas-dosen', $data);
-// })->name('dosen.daftar-kelas');
-
-// Route::get('/admin/daftar-kelas/detail-kelas', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.detail-kelas-admin', $data);
-// })->name('admin.detail-kelas');
-
-// Route::get('/dosen/daftar-kelas/detail-kelas', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.detail-kelas-dosen', $data);
-// })->name('dosen.detail-kelas');
-
-// Route::get('/dosen/daftar-kelas/detail-kelas/tambah-pertemuan', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.form-tambah-pertemuan', $data);
-// })->name('tambah-pertemuan');
-
-// Route::get('/dosen/daftar-kelas/detail-kelas/edit-pertemuan', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.form-edit-pertemuan', $data);
-// })->name('edit-pertemuan');
-
 Route::get('/dosen/daftar-kelas/detail-kelas/edit-pertemuan/rekam-kehadiran', function(){
     $data = ['title_page' => 'Daftar Kelas'];
     return view('web.list-kelas-pages.rekam-kehadiran', $data);
 })->name('rekam-kehadiran');
-
-// Route::get('/dosen/daftar-kelas/detail-kelas/mahasiswa-kelas', function(){
-//     $data = ['title_page' => 'Daftar Kelas'];
-//     return view('web.list-kelas-pages.mahasiswa-kelas', $data);
-// })->name('mahasiswa-kelas');
-
-// Route::get('/admin/daftar-kelas/tambah-kelas', function(){
-//     return view('web.list-kelas-pages.form-tambah-kelas');
-// })->name('admin.tambah-kelas');
-
-// Route::get('/admin/daftar-kelas/edit-kelas', function(){
-//     return view('web.list-kelas-pages.form-edit-kelas');
-// })->name('admin.edit-kelas');
-
-// Route::controller(MahasiswaController::class)->group(function(){
-//     Route::get('/admin/daftar-mahasiswa', 'index')->name('admin.daftar-mahasiswa');
-// });
-
-// Route::get('/admin/daftar-mahasiswa/tambah-mahasiswa', function(){
-//     $data = ['title_page' => 'Daftar Mahasiswa'];
-//     return view('web.list-mahasiswa-pages.form-tambah-mahasiswa', $data);
-// })->name('admin.tambah-mahasiswa');
-
-// Route::get('/admin/daftar-mahasiswa/edit-mahasiswa', function(){
-//     $data = ['title_page' => 'Daftar Mahasiswa'];
-//     return view('web.list-mahasiswa-pages.form-edit-mahasiswa', $data);
-// })->name('admin.edit-mahasiswa');
 
 Route::get('/dosen/profil', function(){
     $data = ['title_page' => 'Profil'];
