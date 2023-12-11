@@ -23,11 +23,11 @@
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
-                MR Kamal
+                {{ Auth::user()->nama }}
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
-                21243632
+                {{ Auth::user()->nip }}
             </span>
             <hr class="mt-3 mb-5 border-t-2 border-gray-300 w-52 mx-auto">
         </div>
@@ -41,7 +41,7 @@
             </li>
             <li>
 
-                <a href="#"
+                <a href="{{route('dosen-profil')}}"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="iconamoon:profile-fill"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Profil</span>

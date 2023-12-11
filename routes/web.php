@@ -140,3 +140,13 @@ Route::get('/dosen/daftar-kelas/detail-kelas/edit-pertemuan/rekam-kehadiran', fu
 //     $data = ['title_page' => 'Daftar Mahasiswa'];
 //     return view('web.list-mahasiswa-pages.form-edit-mahasiswa', $data);
 // })->name('admin.edit-mahasiswa');
+
+Route::get('/dosen/profil', function(){
+    $data = ['title_page' => 'Profil'];
+    return view('web.profile-pages.profile-dosen', $data);
+})->name('dosen-profil');
+
+Route::get('/admin/profil', function(){
+    $data = ['title_page' => 'Profil'];
+    return view('web.profile-pages.profile', $data);
+})->name('admin-profil');
