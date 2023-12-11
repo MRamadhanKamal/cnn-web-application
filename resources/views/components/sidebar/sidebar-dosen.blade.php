@@ -1,3 +1,8 @@
+@props([
+    'nama' => '',
+    'nip' => ''
+])
+
 <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar"
     type="button"
     class="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
@@ -55,7 +60,7 @@
                 </a>
             </li>
             <li>
-                <a href=""
+                <a href="{{ route('dosen-jadwal.index')}}"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="mingcute:time-fill"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Daftar Jadwal</span>

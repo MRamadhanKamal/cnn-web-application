@@ -5,6 +5,7 @@ namespace App\Http\Controllers\web\admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\JadwalRequest;
 use App\Models\Jadwal;
+use App\Models\Kelas;
 use Illuminate\Http\Request;
 // use Carbon\Carbon;
 
@@ -35,6 +36,7 @@ class JadwalController extends Controller
     public function create()
     {
         $data = [
+            'data_kelas'      => Kelas::get(),
             'title_page' => 'Tambah Data Jadwal'
         ];
 
