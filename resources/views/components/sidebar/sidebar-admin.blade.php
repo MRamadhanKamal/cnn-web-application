@@ -27,7 +27,11 @@
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
-                {{$nama}}
+                Admin
+            </span>
+            <br>
+            <span class="ml-3 dark:text-white font-poppins">
+                {{ Auth::user()->nama }}               
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
