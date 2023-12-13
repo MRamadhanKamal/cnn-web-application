@@ -43,7 +43,7 @@
 
             const imageData = output.toDataURL('image/png');
 
-            const predictEndpoint = 'http://127.0.0.1:8001/predict';
+            const predictEndpoint = 'http://127.0.0.1:8000/api/predict';
 
 
             // fetch(predictEndpoint, {
