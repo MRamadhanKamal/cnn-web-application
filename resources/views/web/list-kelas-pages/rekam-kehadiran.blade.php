@@ -43,36 +43,12 @@
 
             const imageData = output.toDataURL('image/png');
 
-            const predictEndpoint = 'http://127.0.0.1:8000/api/predict';
-
-
-            // fetch(predictEndpoint, {
-            //         method: 'POST',
-            //         body: imageData,
-            //         headers: {
-            //             'Content-Type': 'image/png'
-            //         }
-            //     })
-            //     .then(response => {
-            //         if (!response.ok) {
-            //             throw new Error('Network response was not ok');
-            //         }
-            //         return response.json();
-            //     })
-            //     .then(data => {
-            //         console.log('Response from /predict:', data);
-            //     })
-            //     .catch(error => {
-            //         console.error('There has been a problem with your fetch operation:', error);
-            //     });
+            const predictEndpoint = 'http://127.0.0.1:8001/predict';
 
             output.toBlob(async (blob) => {
                 const formData = new FormData();
                 console.log(blob.arrayBuffer());
                 formData.append('file', blob);
-
-                // Set the captured image data as the value of the hidden input
-                // formData.append('fileDataUrl', output.toDataURL('image/jpeg'));
 
                 console.log(formData);
                 const text = await $.ajax({
@@ -85,9 +61,7 @@
                     enctype: 'multipart/form-data',
                     dataType: 'json',
                     success: function(result) {
-                        const message =
-                            `Success!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
-                        alert(message)
+                        // Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
                     },
                     error: function(result) {
                         const message =
