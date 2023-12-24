@@ -33,4 +33,13 @@
             </a>
         </div>
     </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('admin-dashboard') }}');
+            addBreadcrumb('Akun', '{{ route('user.index') }}');
+            addBreadcrumb('Ubah', '{{route('user.edit', $user->id)}}');
+        });
+    </script>
 @endsection

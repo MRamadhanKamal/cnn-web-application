@@ -156,5 +156,13 @@
         </div>
     </form>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/datepicker.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
+            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
+            addBreadcrumb('Ubah', '');
+        });
+    </script>
 @endsection
