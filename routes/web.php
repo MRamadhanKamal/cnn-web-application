@@ -74,5 +74,5 @@ Route::get('/dosen/profil', function(){
 
 Route::get('/admin/profil', function(){
     $data = ['title_page' => 'Profil'];
-    return view('web.profile-pages.profile', $data);
+    return view('web.profile-pages.profile-admin', $data);
 })->name('admin-profil');

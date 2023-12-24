@@ -179,4 +179,13 @@
             </tbody>
         </table>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('admin-dashboard') }}');
+            addBreadcrumb('Kelas', '{{ route('kelas.index') }}');
+            addBreadcrumb('Detail Kelas', '{{route('kelas.pertemuan.index', ['kela' => $kelas->id])}}');
+        });
+    </script>
 @endsection

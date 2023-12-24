@@ -12,6 +12,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
     </style>
+    @stack('style')
 </head>
 
 <body>
@@ -24,6 +25,9 @@
     <script src="https://code.iconify.design/3/3.0.0/iconify.min.js"></script>
     <script src="https://code.iconify.design/iconify-icon/1.0.1/iconify-icon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script defer src="{{ asset('assets/facetracking/face-api.min.js') }}"></script>
+    <script defer src="{{ asset('assets/facetracking/script.js') }}"></script>
 
     @stack('script')
 </body>
