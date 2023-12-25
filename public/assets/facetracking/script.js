@@ -45,27 +45,6 @@
 //     }, 1000)
 // }
 
-
-
-// // video.addEventListener('play', async () => {
-// //     const canvas = faceapi.createCanvas(video)
-// //     document.body.append(canvas)
-// //     const displaySize = { width: video.width, height: video.height }
-// //     console.log(displaySize)
-// //     faceapi.matchDimensions(canvas, displaySize)
-
-// //     setInterval(() => {
-// //         const detections = faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions())
-// //         const resizedDetections = faceapi.resizeResults(detections, displaySize)
-
-// //         canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
-// //         faceapi.draw.drawDetections(canvas, resizedDetections)
-// //         faceapi.draw.drawFaceLandmarks(canvas, resizedDetections)
-// //         faceapi.draw.drawFaceExpressions(canvas, resizedDetections)
-// //     }, 100)
-// // })
-
-
 const video = document.getElementById('camera-view')
 
 Promise.all([
@@ -95,33 +74,43 @@ video.addEventListener('play', () => {
     const displaySize = { width: video.width, height: video.height }
     faceapi.matchDimensions(canvas, displaySize)
     setInterval(async () => {
-        const detections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceExpressions()
+        const detections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.12 }))
         const resizedDetections = faceapi.resizeResults(detections, displaySize)
         canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
         faceapi.draw.drawDetections(canvas, resizedDetections)
-        faceapi.draw.drawFaceLandmarks(canvas, resizedDetections)
-        faceapi.draw.drawFaceExpressions(canvas, resizedDetections)
+
+        face = facepi.slice()
+
+        /*
+        TODO: Jika ada wajah terdeteksi, pause webcam kemudian jalankan ajax
+        TODO: Kirim response dari webservice ke api lokal http://127.0.0.1:8000/api/predict
+        */
+
+        const formData = new FormData();
+
+        formData.append('file', face);
+
+        $.ajax({
+            type: "POST",
+            data: formData,
+            url: predictEndpoint,
+            async: true,
+            processData: false,
+            contentType: false,
+            enctype: 'multipart/form-data',
+            dataType: 'json',
+
+            success: function (result) {
+
+                //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+
+            },
+            error: function (result) {
+                const message =
+                    `Error!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
+                console.log(result);
+                alert(message)
+            },
+        });
     }, 100)
 })
-
-
-
-
-
-// video.addEventListener('play', async () => {
-//     const canvas = faceapi.createCanvas(video)
-//     document.body.append(canvas)
-//     const displaySize = { width: video.width, height: video.height }
-//     console.log(displaySize)
-//     faceapi.matchDimensions(canvas, displaySize)
-
-//     setInterval(() => {
-//         const detections = faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions())
-//         const resizedDetections = faceapi.resizeResults(detections, displaySize)
-
-//         canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
-//         faceapi.draw.drawDetections(canvas, resizedDetections)
-//         faceapi.draw.drawFaceLandmarks(canvas, resizedDetections)
-//         faceapi.draw.drawFaceExpressions(canvas, resizedDetections)
-//     }, 100)
-// })

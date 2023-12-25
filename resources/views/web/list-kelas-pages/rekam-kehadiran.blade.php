@@ -53,11 +53,9 @@
 
             output.toBlob(async (blob) => {
                 const formData = new FormData();
-                console.log(blob.arrayBuffer());
                 formData.append('file', blob);
 
-                console.log(formData);
-                const text = await $.ajax({
+                $.ajax({
                     type: "POST",
                     data: formData,
                     url: predictEndpoint,
@@ -66,8 +64,11 @@
                     contentType: false,
                     enctype: 'multipart/form-data',
                     dataType: 'json',
+
                     success: function(result) {
-                        // Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+
+                        //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+
                     },
                     error: function(result) {
                         const message =
@@ -76,8 +77,6 @@
                         alert(message)
                     },
                 });
-
-                console.log(text);
             });
         });
     </script>
