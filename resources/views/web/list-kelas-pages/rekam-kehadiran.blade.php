@@ -9,25 +9,6 @@
     <button id="capture"
         class="bottom-5 left-5 active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">Take</button>
 
-    <style>
-        .video-wrapper {
-            position: relative;
-            width: 360px;
-            height: 360px;
-        }
-
-        video,
-        canvas,
-        img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    </style>
-
     <script>
         const [camera_view, output, capture, result] = [
             document.getElementById('camera-view'),
@@ -66,8 +47,22 @@
                     dataType: 'json',
 
                     success: function(result) {
-
-                        //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+                        $.ajax({
+                            type: "POST",
+                            data: result,
+                            url: "http://127.0.0.1:8000/api/predict",
+                            enctype: 'multipart/form-data',
+                            dataType: 'json',
+                            success: function(response) {
+                                console.log("Data disimpan di Laravel:",
+                                    response);
+                            },
+                            error: function(error) {
+                                console.error(
+                                    "Gagal menyimpan data ke Laravel:",
+                                    error);
+                            }
+                        });
 
                     },
                     error: function(result) {

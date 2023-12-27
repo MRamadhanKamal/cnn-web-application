@@ -73,44 +73,82 @@ video.addEventListener('play', () => {
 
     const displaySize = { width: video.width, height: video.height }
     faceapi.matchDimensions(canvas, displaySize)
+
+    canvas.style.position = 'relative'; // Set to relative to position canvas within the .video container
+    canvas.style.top = `-390px`;
+    canvas.style.right = `-290px`;
+
     setInterval(async () => {
         const detections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.12 }))
         const resizedDetections = faceapi.resizeResults(detections, displaySize)
         canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
         faceapi.draw.drawDetections(canvas, resizedDetections)
 
-        face = facepi.slice()
 
-        /*
-        TODO: Jika ada wajah terdeteksi, pause webcam kemudian jalankan ajax
-        TODO: Kirim response dari webservice ke api lokal http://127.0.0.1:8000/api/predict
-        */
+        // TODO: Jika ada wajah terdeteksi, pause webcam kemudian jalankan ajax
+        if (resizedDetections.length > 0.9) {
+            const photo = await capturePhoto(video);
+            console.log('berhasil tangkap gambar')
+            sendPhoto(photo);
+        }
 
-        const formData = new FormData();
+        // TODO: Kirim response dari webservice ke api lokal http://127.0.0.1:8000/api/predict
 
-        formData.append('file', face);
 
-        $.ajax({
-            type: "POST",
-            data: formData,
-            url: predictEndpoint,
-            async: true,
-            processData: false,
-            contentType: false,
-            enctype: 'multipart/form-data',
-            dataType: 'json',
-
-            success: function (result) {
-
-                //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
-
-            },
-            error: function (result) {
-                const message =
-                    `Error!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
-                console.log(result);
-                alert(message)
-            },
-        });
-    }, 100)
+    }, 5000)
 })
+
+async function capturePhoto(videoElement) {
+    const canvas = document.createElement('canvas');
+    canvas.width = videoElement.videoWidth;
+    canvas.height = videoElement.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg');
+}
+
+function sendPhoto (face) {
+    const predictEndpoint = 'http://127.0.0.1:8001/predict';
+    const formData = new FormData();
+
+    formData.append('file', face);
+
+    $.ajax({
+        type: "POST",
+        data: formData,
+        url: predictEndpoint,
+        async: true,
+        processData: false,
+        contentType: false,
+        enctype: 'multipart/form-data',
+        dataType: 'json',
+
+        success: function (result) {
+            //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+            $.ajax({
+                type: "POST",
+                data: result,
+                url: "http://127.0.0.1:8000/api/predict",
+                enctype: 'multipart/form-data',
+                dataType: 'json',
+                success: function(response) {
+                    console.log("Data disimpan di Laravel:",
+                        response);
+                },
+                error: function(error) {
+                    console.error(
+                        "Gagal menyimpan data ke Laravel:",
+                        error);
+                }
+            });
+
+        },
+        error: function (result) {
+            const message =
+                `Error!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
+            console.log(result);
+            alert(message)
+        },
+    });
+
+}
