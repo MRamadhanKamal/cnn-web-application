@@ -85,11 +85,11 @@ video.addEventListener('play', () => {
         faceapi.draw.drawDetections(canvas, resizedDetections)
 
 
-        // TODO: Jika ada wajah terdeteksi, pause webcam kemudian jalankan ajax
         if (resizedDetections.length > 0.9) {
-            const photo = await capturePhoto(video);
+            // TODO: Pause video ketika ada wajah terdeteksi
+
+            await capturePhoto(video);
             console.log('berhasil tangkap gambar')
-            sendPhoto(photo);
         }
 
         // TODO: Kirim response dari webservice ke api lokal http://127.0.0.1:8000/api/predict
@@ -104,7 +104,10 @@ async function capturePhoto(videoElement) {
     canvas.height = videoElement.videoHeight;
     const ctx = canvas.getContext('2d');
     ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/jpeg');
+
+    canvas.toBlob(async (blob) => {
+        sendPhoto(blob)
+    })
 }
 
 function sendPhoto (face) {
