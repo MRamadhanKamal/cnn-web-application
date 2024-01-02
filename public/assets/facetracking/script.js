@@ -46,6 +46,8 @@
 // }
 
 const video = document.getElementById('camera-view')
+let isFaceDetectionEnabled = true;
+let isLoading = false;
 
 Promise.all([
     faceapi.nets.tinyFaceDetector.loadFromUri('/assets/facetracking/models'),
@@ -68,6 +70,10 @@ function startVideo() {
 }
 
 video.addEventListener('play', () => {
+    isFaceDetectionEnabled = true;
+});
+
+video.addEventListener('play', () => {
     const canvas = document.getElementById('output')
     document.body.append(canvas)
 
@@ -79,23 +85,32 @@ video.addEventListener('play', () => {
     canvas.style.right = `-290px`;
 
     setInterval(async () => {
-        const detections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.12 }))
-        const resizedDetections = faceapi.resizeResults(detections, displaySize)
-        canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
-        faceapi.draw.drawDetections(canvas, resizedDetections)
+        if (isFaceDetectionEnabled) {
+            const detections = await faceapi.detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.12 }))
+            const resizedDetections = faceapi.resizeResults(detections, displaySize)
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
+            faceapi.draw.drawDetections(canvas, resizedDetections)
 
 
-        if (resizedDetections.length > 0.9) {
-            // TODO: Pause video ketika ada wajah terdeteksi
+            if (resizedDetections.length > 0.9) {
+                // TODO: Pause video ketika ada wajah terdeteksi
+                isFaceDetectionEnabled = false;
+                video.pause();
 
-            await capturePhoto(video);
-            console.log('berhasil tangkap gambar')
+                showLoadingMessage();
+                await capturePhoto(video);
+                console.log("berhasil tangkap gambar");
+
+                setTimeout(() => {
+                    hideLoadingMessage();
+                    isFaceDetectionEnabled = true;
+                    video.play();
+                }, 3000);
+            }
+
         }
 
-        // TODO: Kirim response dari webservice ke api lokal http://127.0.0.1:8000/api/predict
-
-
-    }, 5000)
+    }, 2000)
 })
 
 async function capturePhoto(videoElement) {
@@ -107,10 +122,10 @@ async function capturePhoto(videoElement) {
 
     canvas.toBlob(async (blob) => {
         sendPhoto(blob)
-    })
+    });
 }
 
-function sendPhoto (face) {
+function sendPhoto(face) {
     const predictEndpoint = 'http://127.0.0.1:8001/predict';
     const formData = new FormData();
 
@@ -134,11 +149,11 @@ function sendPhoto (face) {
                 url: "http://127.0.0.1:8000/api/predict",
                 enctype: 'multipart/form-data',
                 dataType: 'json',
-                success: function(response) {
+                success: function (response) {
                     console.log("Data disimpan di Laravel:",
                         response);
                 },
-                error: function(error) {
+                error: function (error) {
                     console.error(
                         "Gagal menyimpan data ke Laravel:",
                         error);
@@ -154,4 +169,29 @@ function sendPhoto (face) {
         },
     });
 
+}
+
+function showLoadingMessage() {
+    isLoading = true;
+    const loadingPopup = document.getElementById('loading');
+    loadingPopup.style.display = 'block';
+    loadingPopup.textContent = 'Sedang memproses wajah...';
+    loadingPopup.style.position = 'absolute';
+    loadingPopup.style.top = '50%';
+    loadingPopup.style.left = '50%';
+    loadingPopup.style.transform = 'translate(-50%, -50%)';
+    loadingPopup.style.background = 'rgba(0, 0, 0, 0.7)';
+    loadingPopup.style.color = 'white';
+    loadingPopup.style.padding = '10px 20px';
+    loadingPopup.style.borderRadius = '5px';
+    loadingPopup.style.zIndex = '9999';
+    document.body.appendChild(loadingPopup);
+}
+
+function hideLoadingMessage() {
+    isLoading = false;
+    const loadingPopup = document.getElementById('loading');
+    if (loadingPopup) {
+        loadingPopup.style.display = 'none'; // Menyembunyikan popup loading
+    }
 }
