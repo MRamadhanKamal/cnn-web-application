@@ -4,7 +4,10 @@ namespace App\Http\Controllers\web\admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\KelasMahasiswaRequest;
+use App\Models\Kelas;
 use App\Models\KelasMahasiswa;
+use App\Models\Mahasiswa;
+use App\Models\Pertemuan;
 use Illuminate\Http\Request;
 
 class KelasMahasiswaController extends Controller
@@ -14,9 +17,19 @@ class KelasMahasiswaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Kelas $kela)
     {
-        //
+        // dd($kela->id);
+        $kelasmahasiswa = KelasMahasiswa::where('id_kelas',$kela->id)->get();
+
+        $data = [
+            'kelas' => $kela,
+            'kelasmahasiswa' => $kelasmahasiswa,
+            'mahasiswa' => Mahasiswa::whereNotIn('id', $kela->kelasmahasiswa->pluck('id_mahasiswa'))->get(),
+            'title_page' => 'Daftar Mahasiswa'
+        ];
+
+        return view('web.list-kelasmahasiswa-pages.kelasmahasiswa-index',$data);
     }
 
     /**
@@ -35,17 +48,21 @@ class KelasMahasiswaController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(KelasMahasiswaRequest $request)
+    public function store(KelasMahasiswaRequest $request, Kelas $kela)
     {
+        // dd($request->validated());
         $data = $request->validated();
 
-        $kelas = new KelasMahasiswa($data);
-        $kelas->id_mahasiswa = $data['id_mahasiswa'];
-        $kelas->id_kelas = $data['id_kelas'];
+        foreach($data['id_mahasiswa'] as $id_mahasiswa){
+            $kelas = new KelasMahasiswa($data);
+            $kelas->id_kelas = $data['id_kelas'];
+            $kelas->id_mahasiswa = $id_mahasiswa;
+            $kelas->save();
+            // $kelas->mahasiswa()->attach($id_mahasiswa);
+        }
 
-        $kelas->save();
 
-        return redirect()->route('kelas.index')->with('success', 'Berhasil menambahkan mahasiswa');
+        return redirect()->route('kelas.mahasiswa.index',['kela' => $kela->id])->with('success', 'Berhasil menambahkan mahasiswa');
     }
 
     /**
@@ -54,7 +71,7 @@ class KelasMahasiswaController extends Controller
      * @param  \App\Models\KelasMahasiswa  $kelasMahasiswa
      * @return \Illuminate\Http\Response
      */
-    public function show(KelasMahasiswa $kelasMahasiswa)
+    public function show(KelasMahasiswa $kelasmahasiswa)
     {
         //
     }
@@ -88,8 +105,14 @@ class KelasMahasiswaController extends Controller
      * @param  \App\Models\KelasMahasiswa  $kelasMahasiswa
      * @return \Illuminate\Http\Response
      */
-    public function destroy(KelasMahasiswa $kelasMahasiswa)
+    public function destroy(Kelas $kela, Mahasiswa $mahasiswa)
     {
-        //
+        $kelasmahasiswa = KelasMahasiswa::where('id_kelas', $kela->id)
+        ->where('id_mahasiswa', $mahasiswa->id)
+        ->first();
+
+        $kelasmahasiswa->delete();
+
+        return to_route('kelas.mahasiswa.index', ['kela' => $kela->id])->with('success','Berhasil menghapus mahasiswa dari kelas');
     }
 }

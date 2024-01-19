@@ -100,12 +100,12 @@
     </div>
 
     <div class="flex flex-wrap items-center justify-start">
-        <div class="">
-            <a href="{{route('kelasmahasiswa.index')}}" class="ml-auto  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
+        {{-- <div class="">
+            <a href="{{route('dosen-kelas.mahasiswa.index',['dosen_kela'=>$kelas->id])}}" class="ml-auto  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
                 Lihat Mahasiswa
             </a>
-        </div>
-        <a href="{{ route('dosen-kelas.dosen-pertemuan.create', ['dosen_kela' => $kelas->id])}}" class="ml-auto active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
+        </div> --}}
+        <a href="{{ route('dosen-kelas.pertemuan.create', ['dosen_kela' => $kelas->id])}}" class="ml-auto active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
             Tambah
         </a>
     </div>
@@ -200,17 +200,17 @@
                         {{$pertemuan->status}}
                     </td>
                     <td class="px-6 py-4 flex items-center action-icons">
-                        <a href="{{route('dosen-kelas.dosen-pertemuan.show',['dosen_kela'=>$kelas->id, 'dosen_pertemuan'=>$pertemuan->id])}}" class="">
+                        <a href="{{route('dosen-kelas.pertemuan.show',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" class="">
                             <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:eye"></span>
 
                         </a>
-                        <a href="{{route('dosen-kelas.dosen-pertemuan.edit',['dosen_kela'=>$kelas->id, 'dosen_pertemuan'=>$pertemuan->id])}}" class="">
+                        <a href="{{route('dosen-kelas.pertemuan.edit',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" class="">
                             <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:edit"></span>
                         </a>
-                        <form action="{{route('dosen-kelas.dosen-pertemuan.destroy',['dosen_kela'=>$kelas->id, 'dosen_pertemuan'=>$pertemuan->id])}}" method="post">
+                        <form action="{{route('dosen-kelas.pertemuan.destroy',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" method="post">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="" onclick="return confirm('Anda yakin ingin menghapus data ?')">
+                            <button type="submit" class="" onclick="return confirm('Anda yakin ingin menghapus data pertemuan {{$pertemuan->pertemuan}}?')">
                                 <span class="iconify hover:text-neutral-300" data-width="25" data-icon="mdi:delete-outline"></span>
                             </button>
                         </form>

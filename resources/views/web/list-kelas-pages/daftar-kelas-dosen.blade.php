@@ -20,7 +20,7 @@
     {{-- Search --}}
     <x-search.search />
 
-    <form action="">
+    {{-- <form action="">
         @csrf
         <div class="periode mb-6 mt-10 flex items-center">
             <label for="periode" class="block mb-2 mr-2 text-sm font-medium text-gray-900 dark:text-white">Periode</label>
@@ -35,7 +35,7 @@
                 class="ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-xs px-2.5 py-1.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                 Pilih</button>
         </div>
-    </form>
+    </form> --}}
 
     {{-- Button --}}
     {{-- <div class="flex justify-end">
@@ -98,6 +98,9 @@
                     <th scope="col" class="px-6 py-3">
                         Aksi
                     </th>
+                    <th scope="col" class="px-6 py-3">
+                        {{-- Aksi --}}
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -120,30 +123,26 @@
 
                             {{ $kelas->dosen->nama }}
 
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $kelas->matakuliah->semester }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $kelas->kelasmahasiswa->count() }}/{{ $kelas->kuota }}
-                        </td>
-                        <td class="px-6 py-4 flex items-center action-icons">
-                            <a href="{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}"
-                                class="">
-                                <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:eye"></span>
-                            </a>
-                            {{-- <a href="{{route('kelas.edit', $kelas->id)}}" class="">
-                            <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:edit"></span>
+                    </td>
+                    <td class="px-6 py-4">
+                        {{$kelas->matakuliah->semester}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{$kelas->kelasmahasiswa->count()}}/{{$kelas->kuota}}
+                    </td>
+                    <td class="px-6 py-4 flex items-center action-icons">
+                        <a href="{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id])}}" class="">
+                            <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:eye"></span>
                         </a>
-                        <form action="{{route('kelas.destroy', $kelas->id)}}" method="post">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="mt-3.5" onclick="return confirm('Anda yakin ingin menghapus data {{$kelas->nama}} ?')">
-                                <span class="iconify hover:text-neutral-300" data-width="25" data-icon="mdi:delete-outline"></span>
-                            </button>
-                        </form> --}}
-                        </td>
-                    </tr>
+                    </td>
+                    <td class="px-6 py-4">
+                        {{-- <div class="flex flex-wrap items-center justify-start"> --}}
+                        <a href="{{route('dosen-kelas.mahasiswa.index',['dosen_kela'=>$kelas->id])}}" class="ml-auto mb-2  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
+                            Mahasiswa
+                        </a>
+                        {{-- </div> --}}
+                    </td>
+                </tr>
                 @empty
                     <tr>
                         <td colspan="7">Tidak Ada Data</td>

@@ -38,23 +38,22 @@
         </div>
         <ul class="space-y-2 font-medium">
             <li>
-                <a href="{{ route('dosen-dashboard') }}" id="dashboard"
+                <a href="{{ route('dosen-dashboard') }}"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="ic:round-dashboard"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Beranda</span>
                 </a>
             </li>
             <li>
-
-                <a href="{{ route('dosen-profil') }}" id="profil"
+                <a href="{{ route('dosen-profil') }}"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="iconamoon:profile-fill"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Profil</span>
                 </a>
             </li>
             <li>
-                <a href="{{ route('dosen-kelas.index') }}" id="kelas"
-                    class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+                <a href="{{ route('dosen-kelas.index') }}"
+                    class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group bg-indigo-100">
                     <span class="iconify" data-width="25" data-icon="ic:round-class"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Daftar Kelas</span>
                 </a>

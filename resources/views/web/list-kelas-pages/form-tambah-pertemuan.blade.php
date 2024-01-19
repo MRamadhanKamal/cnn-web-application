@@ -1,7 +1,9 @@
 @extends('layout.dashboard-dosen-layout')
 
 @section('main')
-    <form action="{{ route('dosen-kelas.dosen-pertemuan.store', ['dosen_kela' => $kelas->id]) }}" method="POST">
+
+    <form action="{{route('dosen-kelas.pertemuan.store', ['dosen_kela'=>$kelas->id])}}" method="POST">
+
         @csrf
         <div class="grid md:grid-cols-2 md:gap-6">
             <div class="mb-6 ">
@@ -149,8 +151,9 @@
             <button type="submit"
                 class="active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
                 Tambah
-            </button>
-            <a href="{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}"
+
+        </button>
+            <a href="{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id])}}"
                 class="active:outline-none text-gray-500 bg-gray-100 hover:bg-gray-200 active:ring-4 active:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-600 dark:hover:bg-gray-700 dark:active:ring-gray-800">
                 Kembali
             </a>

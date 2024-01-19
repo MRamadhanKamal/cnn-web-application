@@ -73,17 +73,7 @@ class KelasController extends Controller
      */
     public function show(Kelas $kela)
     {
-        $data = [
-            'kelas' => $kela,
-            'mahasiswa' => Mahasiswa::get(),
-            'title_page'   => 'Detail Data Kelas'
-        ];
 
-        return view('web.list-kelas-pages.detail-kelas-admin', $data);
-
-        // $kelas = Kelas::findOrFail($kela);
-
-        // return view('kelas.show', compact('kelas'));
     }
 
     /**

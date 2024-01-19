@@ -22,7 +22,7 @@ class PertemuanController extends Controller
         $data = [
             'pertemuan' => $pertemuan,
             'kelas' => $kela,
-            'mahasiswa' => Mahasiswa::get(),
+            'mahasiswa' => Mahasiswa::whereNotIn('id', $kela->kelasmahasiswa->pluck('id_mahasiswa'))->get(),
             'title_page' => 'Detail Kelas'
         ];
 

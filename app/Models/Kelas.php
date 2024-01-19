@@ -47,4 +47,14 @@ class Kelas extends Model
     public static function getKurikulumValues(){
         return ['2020'];
     }
+
+    public static function getMataKuliahValues(){
+        $matkul = MataKuliah::pluck('nama_mk', 'id');
+        return $matkul;
+    }
+
+    public static function getDosenValues(){
+        $dosen = User::where('role','dosen')->pluck('nama', 'id');
+        return $dosen;
+    }
 }
