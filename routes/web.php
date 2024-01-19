@@ -95,6 +95,7 @@ Route::get('/admin', function(){
     return view('web.dashboards.dashboard-admin', $data);
 })->name('admin-dashboard');
 
+
 // Route::middleware(['auth', 'role:dosen'])->group(function () {
 //     Route::resources([
 
@@ -173,7 +174,7 @@ Route::get('/admin', function(){
 //     return view('web.list-mahasiswa-pages.form-tambah-mahasiswa', $data);
 // })->name('admin.tambah-mahasiswa');
 
-// Route::get('/admin/daftar-mahasiswa/edit-mahasiswa', function(){
-//     $data = ['title_page' => 'Daftar Mahasiswa'];
-//     return view('web.list-mahasiswa-pages.form-edit-mahasiswa', $data);
-// })->name('admin.edit-mahasiswa');
+Route::get('/admin/profil', function(){
+    $data = ['title_page' => 'Profil'];
+    return view('web.profile-pages.profile-admin', $data);
+})->name('admin-profil');

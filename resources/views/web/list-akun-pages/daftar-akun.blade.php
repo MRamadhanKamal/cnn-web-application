@@ -133,4 +133,12 @@
             </ul>
         </nav> --}}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('admin-dashboard') }}');
+            addBreadcrumb('Akun', '{{ route('user.index') }}');
+        });
+    </script>
 @endsection

@@ -1,81 +1,77 @@
 @extends('layout.dashboard-dosen-layout')
 
 @section('main')
-    <video id="video" width="720" height="560" autoplay muted></video>
-    <canvas id="canvas" width="720" height="560"></canvas>
+    <div class="video-wrapper">
+        <video id="camera-view" width="360" height="360" autoplay></video>
+        <canvas id="output" width="360" height="360"></canvas>
+        <img id="result">
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1/dist/face-api.js"></script>
+    <div id="loading"></div>
 
     <script>
-        // Mendapatkan elemen video dan canvas
-        const video = document.getElementById('video');
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
+        const [camera_view, output, result] = [
+            document.getElementById('camera-view'),
+            document.getElementById('output'),
+            document.getElementById('result')
+        ];
 
-        // Mengizinkan akses ke kamera pengguna
-        navigator.mediaDevices.getUserMedia({
-                video: {}
-            })
-            .then((stream) => {
-                video.srcObject = stream;
-            })
-            .catch((err) => {
-                console.error('Error accessing the camera:', err);
+        capture.addEventListener('click', () => {
+            const context = output.getContext('2d');
+            const randomFileName = 'captured_image_' + Math.random().toString(36).substring(2, 8) + '.png';
+
+            output.width = video.width;
+            output.height = video.height;
+
+            context.drawImage(camera_view, 0, 0, output.width, output.height);
+            result.src = output.toDataURL();
+            console.log(camera_view);
+
+            const imageData = output.toDataURL('image/png');
+
+            const predictEndpoint = 'http://127.0.0.1:8001/predict';
+
+            output.toBlob(async (blob) => {
+                const formData = new FormData();
+                formData.append('file', blob);
+
+                $.ajax({
+                    type: "POST",
+                    data: formData,
+                    url: predictEndpoint,
+                    async: true,
+                    processData: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    dataType: 'json',
+
+                    success: function(result) {
+                        $.ajax({
+                            type: "POST",
+                            data: result,
+                            url: "http://127.0.0.1:8000/api/predict",
+                            enctype: 'multipart/form-data',
+                            dataType: 'json',
+                            success: function(response) {
+                                console.log("Data disimpan di Laravel:",
+                                    response);
+                            },
+                            error: function(error) {
+                                console.error(
+                                    "Gagal menyimpan data ke Laravel:",
+                                    error);
+                            }
+                        });
+
+                    },
+                    error: function(result) {
+                        const message =
+                            `Error!\nStatus: ${result.status}\n Message: ${result.statusText}\nResponse: ${result.responseText}`
+                        console.log(result);
+                        alert(message)
+                    },
+                });
             });
-
-        // Memuat model face-api.js dan melakukan face tracking
-        Promise.all([
-            faceapi.nets.blazeFace.load(),
-            faceapi.nets.faceLandmark68Net.load()
-        ]).then(async () => {
-            // Memulai face tracking ketika video telah dimuat
-            video.addEventListener('play', async () => {
-                const displaySize = {
-                    width: video.width,
-                    height: video.height
-                };
-                faceapi.matchDimensions(canvas, displaySize);
-
-                setInterval(async () => {
-                    const detections = await faceapi.detectAllFaces(video, new faceapi
-                        .BlazeFaceOptions()).withFaceLandmarks();
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-                    // Menggambar hasil face tracking
-                    detections.forEach((detection) => {
-                        const box = detection.box;
-                        const x = box._x;
-                        const y = box._y;
-                        const width = box._width;
-                        const height = box._height;
-
-                        // Menggambar kotak sebagai bingkai untuk setiap wajah yang terdeteksi
-                        ctx.beginPath();
-                        ctx.strokeStyle = 'blue'; // Warna garis kotak
-                        ctx.lineWidth = 2; // Ketebalan garis kotak
-                        ctx.rect(x, y, width, height);
-                        ctx.stroke();
-
-                        const landmarks = detection.landmarks._positions;
-                        for (let i = 0; i < landmarks.length; i++) {
-                            const x = landmarks[i]._x;
-                            const y = landmarks[i]._y;
-
-                            ctx.beginPath();
-                            ctx.fillStyle = 'red';
-                            ctx.arc(x, y, 1 /*radius*/ , 0, 2 * Math.PI);
-                            ctx.fill();
-                        }
-                    });
-
-                    console.log('Jumlah wajah terdeteksi:', detections
-                        .length); // Menampilkan jumlah wajah terdeteksi pada console
-                }, 100); // Interval waktu untuk face tracking
-            });
-        }).catch((err) => {
-            console.error('Error loading face-api.js models:', err);
         });
     </script>
 @endsection

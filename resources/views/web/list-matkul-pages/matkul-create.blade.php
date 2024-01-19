@@ -91,4 +91,13 @@
                 Kembali</a>
         </div>
     </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('admin-dashboard') }}');
+            addBreadcrumb('Mata Kuliah', '{{ route('matakuliah.index') }}');
+            addBreadcrumb('Tambah', '{{ route('matakuliah.create') }}');
+        });
+    </script>
 @endsection

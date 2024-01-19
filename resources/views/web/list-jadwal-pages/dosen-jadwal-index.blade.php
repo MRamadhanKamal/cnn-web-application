@@ -138,4 +138,12 @@
             </tbody>
         </table>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Jadwal', '{{ route('dosen-jadwal.index') }}');
+        });
+    </script>
 @endsection

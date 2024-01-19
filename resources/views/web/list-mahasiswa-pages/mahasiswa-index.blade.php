@@ -92,7 +92,8 @@
                             <form action="{{ route('mahasiswa.destroy', $mahasiswa->id) }}" method="post">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="mt-3.5" onclick="return confirm('Anda yakin ingin menghapus data {{$mahasiswa->nama}} ?')">
+                                <button type="submit" class="mt-3.5"
+                                    onclick="return confirm('Anda yakin ingin menghapus data {{ $mahasiswa->nama }} ?')">
                                     <span class="iconify hover:text-neutral-300" data-width="25"
                                         data-icon="mdi:delete-outline"></span>
                                 </button>
@@ -107,7 +108,9 @@
 
             </tbody>
         </table>
+
         {{-- <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between pt-4" aria-label="Table navigation">
+
             <span
                 class="text-sm font-normal text-gray-500 dark:text-gray-400 mb-4 md:mb-0 block w-full md:inline md:w-auto">Showing
                 <span class="font-semibold text-gray-900 dark:text-white">1-10</span> of <span
@@ -144,4 +147,12 @@
             </ul>
         </nav> --}}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Mahasiswa', '{{ route('mahasiswa.index') }}');
+        });
+    </script>
 @endsection

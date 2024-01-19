@@ -1,6 +1,6 @@
 @props([
     'nama' => '',
-    'nip' => ''
+    'nip' => '',
 ])
 
 <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar"
@@ -28,11 +28,11 @@
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
-                {{$nama}}
+                {{ Auth::user()->nama }}
             </span>
             <br>
             <span class="ml-3 dark:text-white font-poppins">
-                {{$nip}}
+                {{ Auth::user()->nip }}
             </span>
             <hr class="mt-3 mb-5 border-t-2 border-gray-300 w-52 mx-auto">
         </div>
@@ -45,7 +45,6 @@
                 </a>
             </li>
             <li>
-
                 <a href="{{ route('dosen-profil') }}"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="iconamoon:profile-fill"></span>
@@ -60,14 +59,14 @@
                 </a>
             </li>
             <li>
-                <a href="{{ route('dosen-jadwal.index')}}"
+                <a href="{{ route('dosen-jadwal.index') }}" id="jadwal"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="mingcute:time-fill"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Daftar Jadwal</span>
                 </a>
             </li>
             <li>
-                <a href="{{route('logout')}}"
+                <a href="{{ route('logout') }}" id="keluar"
                     class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
                     <span class="iconify" data-width="25" data-icon="solar:logout-2-bold"></span>
                     <span class="flex-1 ms-3 whitespace-nowrap">Keluar</span>
@@ -77,14 +76,28 @@
     </div>
 
     <script>
-        $(document).ready(function() {
+        var currentLocation = location.pathname;
 
-            $('aside ul li a').on('click', function() {
+        var buttonDashboard = document.getElementById('dashboard');
+        var buttonProfil = document.getElementById('profil');
+        var buttonKelas = document.getElementById('kelas');
+        var buttonJadwal = document.getElementById('jadwal');
+        var buttonKeluar = document.getElementById('keluar');
 
-                $('aside ul li a').removeClass('bg-indigo-100');
+        if (currentLocation === '/dosen' || currentLocation === '/dosen/') {
+            buttonDashboard.className =
+                'flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group bg-indigo-100';
+        } else if (currentLocation === '/dosen/profil') {
+            buttonProfil.className =
+                'flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group bg-indigo-100';
+        } else if (currentLocation === '/dosen/dosen-kelas') {
+            buttonKelas.className =
+                'flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group bg-indigo-100';
+        } else if (currentLocation === '/dosen/dosen-jadwal') {
+            buttonJadwal.className =
+                'flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group bg-indigo-100';
+        } else {
 
-                $(this).addClass('bg-indigo-100');
-            });
-        });
+        }
     </script>
 </aside>

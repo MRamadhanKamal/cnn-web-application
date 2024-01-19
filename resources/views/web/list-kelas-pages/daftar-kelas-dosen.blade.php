@@ -26,14 +26,14 @@
             <label for="periode" class="block mb-2 mr-2 text-sm font-medium text-gray-900 dark:text-white">Periode</label>
             <select id="dropdownSelect" name="periode"
                 class="text-black bg-gray-50 hover:bg-gray-100 active:ring-4 active:outline-none active:ring-blue-300 font-medium rounded-lg text-xs px-5 py-1.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
-                <option value="{{old('periode')}}">Pilih</option>
+                <option value="{{ old('periode') }}">Pilih</option>
                 @foreach (App\Models\Kelas::getPeriodeValues() as $periode)
                     <option value="{{ $periode }}">{{ $periode }}</option>
                 @endforeach
             </select>
             <button type="submit" id="pilih"
-            class="ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-xs px-2.5 py-1.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-            Pilih</button>
+                class="ml-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-xs px-2.5 py-1.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                Pilih</button>
         </div>
     </form> --}}
 
@@ -48,10 +48,10 @@
     <div class="mt-5 mb-5 relative overflow-x-auto shadow-md sm:rounded-lg">
         <div class="mb-3">
             @if (session('error'))
-            <x-alert.error-alert message="{{session('error')}}"/>
+                <x-alert.error-alert message="{{ session('error') }}" />
             @endif
             @if (session('success'))
-            <x-alert.success-alert message="{{session('success')}}"/>
+                <x-alert.success-alert message="{{ session('success') }}" />
             @endif
         </div>
         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -108,19 +108,20 @@
                     $i = 1;
                 @endphp
                 @forelse ($data_kelas as $kelas)
-                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
-                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                        {{$i++}}
-                    </th>
-                    <td class="px-6 py-4">
-                        {{$kelas->matakuliah->nama_mk}}
-                    </td>
-                    <td class="px-6 py-4">
-                        {{$kelas->nama}}
-                    </td>
-                    <td class="px-6 py-4">
+                    <tr
+                        class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                            {{ $i++ }}
+                        </th>
+                        <td class="px-6 py-4">
+                            {{ $kelas->matakuliah->nama_mk }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $kelas->nama }}
+                        </td>
+                        <td class="px-6 py-4">
 
-                        {{$kelas->dosen->nama}}
+                            {{ $kelas->dosen->nama }}
 
                     </td>
                     <td class="px-6 py-4">
@@ -143,9 +144,9 @@
                     </td>
                 </tr>
                 @empty
-                <tr>
-                    <td colspan="7">Tidak Ada Data</td>
-                </tr>
+                    <tr>
+                        <td colspan="7">Tidak Ada Data</td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
@@ -187,4 +188,12 @@
             </ul>
         </nav> --}}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
+        });
+    </script>
 @endsection
