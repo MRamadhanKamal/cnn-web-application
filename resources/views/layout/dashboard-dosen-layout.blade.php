@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="flex flex-col sm:flex-row">
-        <x-sidebar.sidebar-dosen />
+        <x-sidebar.sidebar-dosen nama="{{auth()->user()->nama}}" nip="{{auth()->user()->nip}}"/>
 
         <div class="flex-1 p-4 sm:ml-64">
             <x-navbar.navbar title_page="{{$title_page}}"/>

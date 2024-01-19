@@ -27,7 +27,7 @@ class KelasMahasiswaRequest extends FormRequest
         // $id_kelas = Route::input('id_kelas');
         return [
             'id_kelas'      => 'required|integer',
-            'id_mahasiswa'  => ['required','integer',
+            'id_mahasiswa'  => ['required','array',
             Rule::unique('kelas_mahasiswa', 'id_mahasiswa')->whereNull('id_kelas')->where('id_kelas', $this->id_kelas)]
         ];
     }

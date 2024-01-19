@@ -16,4 +16,8 @@ class Mahasiswa extends Model
         'npm',
         'nama'
     ];
+
+    public function kelasmahasiswa(){
+        return $this->hasMany(KelasMahasiswa::class, 'id_mahasiswa', 'id');
+    }
 }

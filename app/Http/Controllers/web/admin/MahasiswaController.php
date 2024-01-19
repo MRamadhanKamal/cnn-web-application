@@ -4,6 +4,7 @@ namespace App\Http\Controllers\web\admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MahasiswaRequest;
+use App\Models\KelasMahasiswa;
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 
@@ -65,7 +66,15 @@ class MahasiswaController extends Controller
      */
     public function show(Mahasiswa $mahasiswa)
     {
-        //
+        $kelasmahasiswa = KelasMahasiswa::where('id_mahasiswa',$mahasiswa->id)->get();
+
+        $data = [
+            'kelasmahasiswa' => $kelasmahasiswa,
+            'mahasiswa' => $mahasiswa,
+            'title_page' => 'Daftar Kelas Mahasiswa'
+        ];
+
+        return view('web.list-mahasiswa-pages.mahasiswa-show',$data);
     }
 
     /**

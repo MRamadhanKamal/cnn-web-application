@@ -67,7 +67,7 @@ class PertemuanController extends Controller
         $pertemuan->id_kelas = $dosen_kela->id;
         $pertemuan->save();
 
-        return to_route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil menambahkan pertemuan');
+        return to_route('dosen-kelas.pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil menambahkan pertemuan');
     }
 
     /**
@@ -76,10 +76,10 @@ class PertemuanController extends Controller
      * @param  \App\Models\Pertemuan  $pertemuan
      * @return \Illuminate\Http\Response
      */
-    public function show(Kelas $dosen_kela, Pertemuan $dosen_pertemuan)
+    public function show(Kelas $dosen_kela, Pertemuan $pertemuan)
     {
         $data = [
-            'pertemuan' => $dosen_pertemuan,
+            'pertemuan' => $pertemuan,
             'kelas' => $dosen_kela,
             'title_page'   => 'Detail Data Pertemuan'
         ];
@@ -93,11 +93,11 @@ class PertemuanController extends Controller
      * @param  \App\Models\Pertemuan  $dosen_pertemuan
      * @return \Illuminate\Http\Response
      */
-    public function edit(Kelas $dosen_kela, Pertemuan $dosen_pertemuan)
+    public function edit(Kelas $dosen_kela, Pertemuan $pertemuan)
     {
         // dd($dosen_pertemuan);
         $data = [
-            'pertemuan' => $dosen_pertemuan,
+            'pertemuan' => $pertemuan,
             'kelas' => $dosen_kela,
             'jenis' => Jadwal::getJenisValues(),
             'ruangan' => Jadwal::getRuanganValues(),
@@ -115,13 +115,13 @@ class PertemuanController extends Controller
      * @param  \App\Models\Pertemuan  $pertemuan
      * @return \Illuminate\Http\Response
      */
-    public function update(PertemuanRequest $request, Kelas $dosen_kela, Pertemuan $dosen_pertemuan)
+    public function update(PertemuanRequest $request, Kelas $dosen_kela, Pertemuan $pertemuan)
     {
         $data = $request->validated();
 
-        $dosen_pertemuan->update($data);
+        $pertemuan->update($data);
 
-        return to_route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil mengubah data pertemuan');
+        return to_route('dosen-kelas.pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil mengubah data pertemuan');
     }
 
     /**
@@ -130,10 +130,10 @@ class PertemuanController extends Controller
      * @param  \App\Models\Pertemuan  $pertemuan
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Kelas $dosen_kela, Pertemuan $dosen_pertemuan)
+    public function destroy(Kelas $dosen_kela, Pertemuan $pertemuan)
     {
-        $dosen_pertemuan->delete();
+        $pertemuan->delete();
 
-        return to_route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil menghapus pertemuan');
+        return to_route('dosen-kelas.pertemuan.index', ['dosen_kela' => $dosen_kela->id])->with('success','Berhasil menghapus pertemuan');
     }
 }

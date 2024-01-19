@@ -63,42 +63,22 @@
         @endif
     </div> --}}
 
-    <form action="{{route('kelasmahasiswa.store')}}" method="POST">
-        @csrf
-        <input type="hidden" name="id_kelas" value="{{ $kelas->id }}">
-        <div class="flex flex-wrap items-center justify-start">
-            <div class="mr-2 mb-2">
-                <select id="dropdownSelect" name="id_mahasiswa"
-                    class="text-black bg-gray-50 hover:bg-gray-100 active:ring-4 active:outline-none active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800
-                    @error('id_mahasiswa') border-red-500 @enderror">
-                    <option value="{{old('id_mahasiswa')}}">Pilih mahasiswa</option>
-                    @foreach ($mahasiswa as $mahasiswa)
-                    <option value="{{ $mahasiswa->id }}">{{ $mahasiswa->nama }}</option>
-                    @endforeach
-                </select>
-                @error('id_mahasiswa')
-                <div class="text-red-500 text-sm mb-2">
-                    {{$message}}
-                </div>
-                @enderror
-            </div>
-            <button type="submit" class="mb-2 active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
-                Tambah
-            </button>
-            <a href="{{route('kelasmahasiswa.index')}}" class="ml-auto mb-2  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
-                Lihat Mahasiswa
-            </a>
-        </div>
-    </form>
-
-    {{-- <div class="flex flex-wrap items-center justify-start">
-        <a href="{{route('kelasmahasiswa.index')}}" class="ml-auto mb-2  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
+    <div class="flex flex-wrap items-center justify-start">
+        <a href="{{route('kelas.mahasiswa.index',['kela'=>$kelas->id])}}" class="ml-auto mb-2  active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
             Lihat Mahasiswa
         </a>
-    </div> --}}
+    </div>
 
     {{-- Table --}}
     <div class="mt-3 mb-5 relative overflow-x-auto shadow-md sm:rounded-lg">
+        <div class="mb-3">
+            @if (session('error'))
+            <x-alert.error-alert message="{{session('error')}}"/>
+            @endif
+            @if (session('success'))
+            <x-alert.success-alert message="{{session('success')}}"/>
+            @endif
+        </div>
         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                 <tr>
@@ -180,3 +160,5 @@
         </table>
     </div>
 @endsection
+
+
