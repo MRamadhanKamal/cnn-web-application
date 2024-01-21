@@ -101,16 +101,12 @@ video.addEventListener('play', () => {
                 await capturePhoto(video);
                 console.log("berhasil tangkap gambar");
 
-                setTimeout(() => {
-                    hideLoadingMessage();
-                    isFaceDetectionEnabled = true;
-                    video.play();
-                }, 3000);
+                isFaceDetectionEnabled = true;
             }
 
         }
 
-    }, 2000)
+    }, 5000)
 })
 
 async function capturePhoto(videoElement) {
@@ -126,7 +122,7 @@ async function capturePhoto(videoElement) {
 }
 
 function sendPhoto(face) {
-    const predictEndpoint = 'http://127.0.0.1:8001/predict';
+    const predictEndpoint = 'http://127.0.0.1:8001/api/v1/predict';
     const formData = new FormData();
 
     formData.append('file', face);
@@ -143,20 +139,28 @@ function sendPhoto(face) {
 
         success: function (result) {
             //TODO: Buat ajax untuk mengirimkan response dari web service ke api laravel untuk save kehadiran
+            $('#npm-result').show();
+            $('#npm-result').html(result.prediction);
+            var id_pertemuan = window.location.href.split('/')
+            id_pertemuan = id_pertemuan[id_pertemuan.length - 2]
             $.ajax({
                 type: "POST",
                 data: result,
-                url: "http://127.0.0.1:8000/api/predict",
+                url: "http://127.0.0.1:8000/api/predict/"+id_pertemuan,
                 enctype: 'multipart/form-data',
                 dataType: 'json',
                 success: function (response) {
-                    console.log("Data disimpan di Laravel:",
-                        response);
+                    $('#respon-message').show();
+                    $('#respon-message').html(response.message);
+                    hideLoadingMessage();
+                    video.play();
                 },
                 error: function (error) {
                     console.error(
                         "Gagal menyimpan data ke Laravel:",
                         error);
+                    hideLoadingMessage();
+                    video.play();
                 }
             });
 

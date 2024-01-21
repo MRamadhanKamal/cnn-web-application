@@ -2,12 +2,12 @@
 
 @section('main')
     <div class="flex flex justify-end space-x-3 mb-5">
-        <a href="{{ route('rekam-kehadiran')}}"
+        <a href="{{ route('rekam-kehadiran', ['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}"
             class="active:outline-none text-white bg-blue-700 hover:bg-blue-800 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:ring-blue-800">
             Rekam Kehadiran
         </a>
     </div>
-    <form action="{{route('dosen-kelas.pertemuan.update',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" method="post">
+    <form action="{{route('dosen-kelas.pertemuan.update', ['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" method="post">
         @csrf
         @method('PUT')
         <div class="grid md:grid-cols-2 md:gap-6">
@@ -167,7 +167,7 @@
             // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
             addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
             addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
-            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
+            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
             addBreadcrumb('Ubah', '');
         });
     </script>

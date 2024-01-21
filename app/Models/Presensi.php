@@ -16,4 +16,13 @@ class Presensi extends Model
         'id_mahasiswa',
         'keterangan'
     ];
+
+    public function mahasiswa(){
+        return $this->belongsTo(Mahasiswa::class, 'id_mahasiswa', 'id');
+    }
+
+    public function pertemuan(){
+        return $this->belongsTo(Pertemuan::class, 'id_pertemuan', 'id');
+    }
+
 }

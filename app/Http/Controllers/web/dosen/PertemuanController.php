@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PertemuanRequest;
 use App\Models\Jadwal;
 use App\Models\Kelas;
+use App\Models\KelasMahasiswa;
 use App\Models\Pertemuan;
+use App\Models\Presensi;
 use Illuminate\Http\Request;
 
 class PertemuanController extends Controller
@@ -29,6 +31,14 @@ class PertemuanController extends Controller
         return view('web.list-kelas-pages.detail-kelas-dosen', $data);
     }
 
+    public function presensi(Kelas $dosen_kela, Pertemuan $pertemuan){
+        $data = [
+            'kelas' => $dosen_kela,
+            'pertemuan' => $pertemuan,
+            'title_page' => 'Daftar Kelas'
+        ];
+        return view('web.list-kelas-pages.rekam-kehadiran', $data);
+    }
     /**
      * Show the form for creating a new resource.
      *
@@ -78,13 +88,18 @@ class PertemuanController extends Controller
      */
     public function show(Kelas $dosen_kela, Pertemuan $pertemuan)
     {
+        $mahasiswa = KelasMahasiswa::where('id_kelas',$dosen_kela->id);
+        $presensi = Presensi::where('id_pertemuan',$pertemuan->id);
+
         $data = [
             'pertemuan' => $pertemuan,
             'kelas' => $dosen_kela,
+            'presensi' => $presensi,
+            'mahasiswa' => $mahasiswa,
             'title_page'   => 'Detail Data Pertemuan'
         ];
 
-        return view('web.list-kelas-pages.detail-pertemuan-dosen', $data);
+        return view('web.list-kelas-pages.detail-pertemuan-admin', $data);
     }
 
     /**
