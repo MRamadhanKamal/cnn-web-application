@@ -6,9 +6,21 @@
         <canvas id="output" width="360" height="360"></canvas>
         <img id="result">
     </div>
-
+    <div id="npm-result" class="hidden"></div>
+    <div id="respon-message" class="hidden"></div>
     <div id="loading"></div>
+    @push('script')
+    <script defer src="{{ asset('assets/facetracking/face-api.min.js') }}"></script>
+    <script defer src="{{ asset('assets/facetracking/script.js') }}"></script>
 
+    <div class="flex justify-end space-x-3 mt-5">
+        <a href="{{route('dosen-kelas.pertemuan.edit',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}"
+            class="active:outline-none text-gray-500 bg-gray-100 hover:bg-gray-200 active:ring-4 active:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-600 dark:hover:bg-gray-700 dark:active:ring-gray-800">
+            Kembali
+        </a>
+    </div>
+
+    @endpush
     <script>
         const [camera_view, output, result] = [
             document.getElementById('camera-view'),

@@ -202,7 +202,6 @@
                     <td class="px-6 py-4 flex items-center action-icons">
                         <a href="{{route('dosen-kelas.pertemuan.show',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" class="">
                             <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:eye"></span>
-
                         </a>
                         <a href="{{route('dosen-kelas.pertemuan.edit',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}" class="">
                             <span class="iconify hover:text-neutral-300" data-width="25" data-icon="tabler:edit"></span>

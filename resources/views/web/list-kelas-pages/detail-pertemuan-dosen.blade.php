@@ -96,14 +96,88 @@
         </a>
     </div>
 
+    <div class="mt-5 mb-5 relative overflow-x-auto shadow-md sm:rounded-lg">
+        <div class="mb-3">
+            @if (session('error'))
+            <x-alert.error-alert message="{{session('error')}}"/>
+            @endif
+            @if (session('success'))
+            <x-alert.success-alert message="{{session('success')}}"/>
+            @endif
+        </div>
+        <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th scope="col" class="px-6 py-3">
+                        <div class="flex items-center">
+                            No
+                            <a href="#"><span class="iconify" data-width="12"
+                                    data-icon="icon-park-solid:sort"></span></a>
+                        </div>
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        <div class="flex items-center">
+                            Nama
+                            <a href="#"><span class="iconify" data-width="12"
+                                    data-icon="icon-park-solid:sort"></span></a>
+                        </div>
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        <div class="flex items-center">
+                            NPM
+                            <a href="#"><span class="iconify" data-width="12"
+                                    data-icon="icon-park-solid:sort"></span></a>
+                        </div>
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        <div class="flex items-center">
+                            Keterangan
+                            <a href="#"><span class="iconify" data-width="12"
+                                    data-icon="icon-park-solid:sort"></span></a>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @php
+                    $i = 1;
+                @endphp
+                @forelse ($presensi as $presensi)
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                    <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                        {{$i++}}
+                    </th>
+                    <td class="px-6 py-4">
+                        {{$mahasiswa->nama}}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{$mahasiswa->npm}}
+                    </td>
+                    <td class="px-6 py-4">
+                        @php
+                            if($presensi)
+                        @endphp
+                        {{$presensi->keterangan}}
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="7">Tidak Ada Data</td>
+                </tr>
+
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
             addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
             addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
-            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
+            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
             addBreadcrumb('Detail Pertemuan', '');
         });
     </script>
-
 @endsection
+

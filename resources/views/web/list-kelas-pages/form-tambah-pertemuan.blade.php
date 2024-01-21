@@ -164,7 +164,7 @@
             // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
             addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
             addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
-            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.dosen-pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
+            addBreadcrumb('Detail Kelas', '{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
             addBreadcrumb('Tambah', '');
         });
     </script>

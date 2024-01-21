@@ -20,4 +20,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 
-Route::post('predict', [WebServiceController::class, 'predict'])->name('api.webservices');
+Route::post('predict/{pertemuan}', [WebServiceController::class, 'predict'])->name('api.webservices');

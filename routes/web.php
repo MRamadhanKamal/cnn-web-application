@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\api\WebServiceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\web\admin\JadwalController;
 use App\Http\Controllers\web\admin\KelasController as AdminKelasController;
@@ -56,6 +57,8 @@ Route::resources([
     'dosen/dosen-kelas.mahasiswa' => DosenKelasMahasiswaController::class
 ]);
 
+Route::get('/dosen/dosen-kelas/{dosen_kela}/pertemuan/{pertemuan}/rekam-kehadiran', [DosenPertemuanController::class, 'presensi'])->name('rekam-kehadiran');
+
 Route::controller(ProfilController::class)->group(function(){
     Route::get('/dosen/profil', [ProfilController::class, 'editProfil'])->name('dosen-profil');
     Route::put('/dosen/profil/{user}', [ProfilController::class, 'updateProfil'])->name('dosen-profil-update');
@@ -67,10 +70,10 @@ Route::controller(ProfilController::class)->group(function(){
     // Route::get('/admin', [AuthController::class, 'dashboard_admin'])->name('admin-dashboard');
 });
 
-Route::get('/dosen/daftar-kelas/detail-kelas/edit-pertemuan/rekam-kehadiran', function(){
-    $data = ['title_page' => 'Daftar Kelas'];
-    return view('web.list-kelas-pages.rekam-kehadiran', $data);
-})->name('rekam-kehadiran');
+// Route::get('/dosen/daftar-kelas/detail-kelas/edit-pertemuan/rekam-kehadiran', function(){
+//     $data = ['title_page' => 'Daftar Kelas'];
+//     return view('web.list-kelas-pages.rekam-kehadiran', $data);
+// })->name('rekam-kehadiran');
 
 Route::get('/dosen', function(){
 
