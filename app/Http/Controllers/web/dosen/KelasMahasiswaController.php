@@ -102,8 +102,13 @@ class KelasMahasiswaController extends Controller
      * @param  \App\Models\KelasMahasiswa  $kelasMahasiswa
      * @return \Illuminate\Http\Response
      */
-    public function destroy(KelasMahasiswa $kelasMahasiswa)
+    public function destroy(Kelas $dosen_kela, Mahasiswa $mahasiswa)
     {
-        //
+        $kelasMahasiswa = KelasMahasiswa::where('id_kelas', $dosen_kela->id)
+        ->where('id_mahasiswa', $mahasiswa->id)
+        ->first();
+
+        $kelasMahasiswa->delete();
+        return to_route('dosen-kelas.mahasiswa.index',['dosen_kela'=>$dosen_kela->id])->with('success','Berhasil menghapus mahasiswa dari kelas');
     }
 }

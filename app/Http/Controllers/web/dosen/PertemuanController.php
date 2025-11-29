@@ -99,7 +99,7 @@ class PertemuanController extends Controller
             'title_page'   => 'Detail Data Pertemuan'
         ];
 
-        return view('web.list-kelas-pages.detail-pertemuan-admin', $data);
+        return view('web.list-kelas-pages.detail-pertemuan-dosen', $data);
     }
 
     /**

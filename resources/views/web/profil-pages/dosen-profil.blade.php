@@ -42,4 +42,12 @@
             </button>
         </div>
     </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Profil', '');
+        });
+    </script>
 @endsection

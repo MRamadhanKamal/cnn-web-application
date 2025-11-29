@@ -24,6 +24,11 @@ class Jadwal extends Model
         return $this->belongsTo(Kelas::class, 'id_kelas', 'id');
     }
 
+    public static function getKelasValues() {
+        $kelas = Kelas::class::pluck('nama', 'id');
+        return $kelas;
+    }
+
     public static function getHariValues(){
         return ['Senin','Selasa','Rabu','Kamis','Jumat'];
     }

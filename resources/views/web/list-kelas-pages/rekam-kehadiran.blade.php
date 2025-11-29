@@ -10,16 +10,62 @@
     <div id="respon-message" class="hidden"></div>
     <div id="loading"></div>
     @push('script')
-    <script defer src="{{ asset('assets/facetracking/face-api.min.js') }}"></script>
-    <script defer src="{{ asset('assets/facetracking/script.js') }}"></script>
+        <script defer src="{{ asset('assets/facetracking/face-api.min.js') }}"></script>
+        <script defer src="{{ asset('assets/facetracking/script.js') }}"></script>
 
-    <div class="flex justify-end space-x-3 mt-5">
-        <a href="{{route('dosen-kelas.pertemuan.edit',['dosen_kela'=>$kelas->id, 'pertemuan'=>$pertemuan->id])}}"
-            class="active:outline-none text-gray-500 bg-gray-100 hover:bg-gray-200 active:ring-4 active:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-600 dark:hover:bg-gray-700 dark:active:ring-gray-800">
-            Kembali
-        </a>
-    </div>
+        <div class="flex justify-end space-x-3 mt-5">
+            <button id="toggle-camera"
+                class="active:outline-none text-white bg-blue-500 hover:bg-blue-600 active:ring-4 active:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5">
+                Toggle Kamera
+            </button>
+            <a href="{{ route('dosen-kelas.pertemuan.edit', ['dosen_kela' => $kelas->id, 'pertemuan' => $pertemuan->id]) }}"
+                class="active:outline-none text-gray-500 bg-gray-100 hover:bg-gray-200 active:ring-4 active:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-600 dark:hover:bg-gray-700 dark:active:ring-gray-800">
+                Kembali
+            </a>
+        </div>
 
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const toggleCameraButton = document.getElementById('toggle-camera');
+                let isCameraActive = true;
+
+                toggleCameraButton.addEventListener('click', function() {
+                    isCameraActive = !isCameraActive;
+
+                    if (isCameraActive) {
+                        startVideo(); // Fungsi untuk mengaktifkan kamera
+                        toggleCameraButton.textContent = 'Matikan Kamera';
+                    } else {
+                        stopVideo(); // Fungsi untuk menonaktifkan kamera
+                        toggleCameraButton.textContent = 'Aktifkan Kamera';
+                    }
+                });
+
+                function startVideo() {
+                    // Fungsi untuk mengaktifkan kamera (sama seperti pada script.js)
+                    navigator.mediaDevices.getUserMedia({
+                            audio: false,
+                            video: {}
+                        })
+                        .then((stream) => {
+                            video.srcObject = stream;
+                        })
+                        .catch((err) => {
+                            console.error(err);
+                        });
+                }
+
+                function stopVideo() {
+                    // Fungsi untuk menonaktifkan kamera
+                    const stream = video.srcObject;
+                    const tracks = stream.getTracks();
+
+                    tracks.forEach(track => track.stop());
+
+                    video.srcObject = null;
+                }
+            });
+        </script>
     @endpush
     <script>
         const [camera_view, output, result] = [
@@ -84,6 +130,20 @@
                     },
                 });
             });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Kelas', '{{ route('dosen-kelas.index') }}');
+            addBreadcrumb('Detail Kelas',
+                '{{ route('dosen-kelas.pertemuan.index', ['dosen_kela' => $kelas->id]) }}');
+            addBreadcrumb('Ubah',
+                '{{ route('dosen-kelas.pertemuan.edit', ['dosen_kela' => $kelas->id, 'pertemuan' => $pertemuan->id]) }}'
+            );
+            addBreadcrumb('Rekam Kehadiran', '');
         });
     </script>
 @endsection

@@ -81,7 +81,7 @@ video.addEventListener('play', () => {
     faceapi.matchDimensions(canvas, displaySize)
 
     canvas.style.position = 'relative'; // Set to relative to position canvas within the .video container
-    canvas.style.top = `-390px`;
+    canvas.style.top = `-450px`;
     canvas.style.right = `-290px`;
 
     setInterval(async () => {
@@ -94,11 +94,11 @@ video.addEventListener('play', () => {
 
             if (resizedDetections.length > 0.9) {
                 // TODO: Pause video ketika ada wajah terdeteksi
+                await capturePhoto(video);
                 isFaceDetectionEnabled = false;
                 video.pause();
 
                 showLoadingMessage();
-                await capturePhoto(video);
                 console.log("berhasil tangkap gambar");
 
                 isFaceDetectionEnabled = true;

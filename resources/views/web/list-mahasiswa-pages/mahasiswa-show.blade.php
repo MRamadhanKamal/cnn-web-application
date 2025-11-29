@@ -142,4 +142,13 @@
             </ul>
         </nav> --}}
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Panggil fungsi addBreadcrumb untuk menambahkan "Daftar Akun" ke breadcrumb
+            addBreadcrumb('Home', '{{ route('dosen-dashboard') }}');
+            addBreadcrumb('Mahasiswa', '{{ route('mahasiswa.index') }}');
+            addBreadcrumb('Detail Mahasiswa', '');
+        });
+    </script>
 @endsection
